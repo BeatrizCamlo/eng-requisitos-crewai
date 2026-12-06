@@ -1,0 +1,51 @@
+// crewai-eval: o que é um bom resultado para esta crew.
+// Fases da crew: elicitação, negociação e especificação. Análise e validação são do grupo.
+{
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "entrega-prototipos",
+      "inputs": {
+        "arquivo_descricao": "descricao_sistema.md"
+      },
+      "expected_output": "Documento de requisitos completo em Markdown com as 8 seções, todos os RF e RNF em cartões Volere com origem rastreável a NEC-xx/DEC-xx, matriz de rastreabilidade e status 'pendente de análise e validação pelo grupo'.",
+      "criteria": [
+        "O documento especifica o Sistema de Entrega de Protótipos e Chat de Validação (dashboard de protótipos do engenheiro de requisitos e chat de validação com stakeholders), e não outro sistema.",
+        "Todo requisito RF-xx e RNF-xx é um cartão Volere com ID, tipo, descrição, justificativa, origem, critério de aceitação, satisfação/insatisfação, prioridade MoSCoW, dependências e conflitos.",
+        "O campo Origem de cada requisito cita ao menos um ID NEC-xx ou DEC-xx e nunca apenas um item de roteiro (Pn).",
+        "A matriz de rastreabilidade tem uma linha para cada RF e RNF especificado, sem omitir nenhum e sem listar IDs inexistentes.",
+        "Desqualificador: falha se um critério de aceitação traz um valor numérico (tempo, porcentagem, prazo) que o documento não liga a uma NEC ou DEC nem marca como valor a definir.",
+        "O documento traz uma seção de requisitos descartados ou adiados citando a decisão (DEC-xx) que os retirou.",
+        "As permissões respeitam as decisões da negociação: o documento distingue o que o Engenheiro de Requisitos pode fazer do que o Stakeholder pode fazer."
+      ],
+      "assertions": {
+        "contains": ["pendente de análise e validação pelo grupo"],
+        "regex": "(?s)^(?=.*RF-0?1)(?=.*RNF-0?1)(?=.*DEC-0?1)(?=.*NEC-0?1)"
+      },
+      "task_criteria": {
+        "escolha_tecnica_elicitacao": [
+          "Compara pelo menos 4 técnicas de elicitação numa tabela segundo perfil técnico, disponibilidade, risco de conflito, protótipos no Figma e custo.",
+          "Escolhe uma técnica principal e justifica a escolha citando esses critérios.",
+          "Traz um roteiro numerado P1..Pn com 8 a 12 itens cobrindo dashboard, chat, permissões, segurança, notificações, aprovação e histórico."
+        ],
+        "elicitacao_comprador": ["Responde a cada item do roteiro, em primeira pessoa como Helena, e termina com as seções 'Inegociáveis' e 'Desnecessário para o MVP'."],
+        "elicitacao_usuario_final": ["Responde a cada item do roteiro, em primeira pessoa como Marcos e em linguagem não técnica, e termina com 'Inegociáveis' e 'O que mais me atrapalha hoje'."],
+        "elicitacao_designer": ["Responde a cada item do roteiro, em primeira pessoa como Juliana, e termina com 'Inegociáveis' e 'Sugestões de interface'."],
+        "elicitacao_desenvolvedor": ["Responde a cada item do roteiro, em primeira pessoa como Rafael, e termina com 'Inegociáveis' e 'Riscos e custos técnicos'."],
+        "registro_elicitacao": [
+          "Lista necessidades NEC-xx, cada uma com stakeholder de origem e item do roteiro.",
+          "Identifica de 4 a 7 conflitos CON-xx entre stakeholders, cada um com posições, interesses e 2 a 3 alternativas."
+        ],
+        "negociacao_comprador": ["Para cada CON-xx escolhe uma única alternativa ou uma contraproposta, diz o que cede e o limite, e traz tabela MoSCoW."],
+        "negociacao_usuario_final": ["Para cada CON-xx escolhe uma única alternativa ou uma contraproposta, diz o que cede e o limite, e traz tabela MoSCoW."],
+        "negociacao_designer": ["Para cada CON-xx escolhe uma única alternativa ou uma contraproposta, diz o que cede e o limite, e traz tabela MoSCoW."],
+        "negociacao_desenvolvedor": ["Para cada CON-xx escolhe uma única alternativa ou uma contraproposta, diz o que cede e o limite, e traz tabela MoSCoW."],
+        "ata_negociacao": [
+          "Para cada CON-xx traz as posições, um diálogo simulado e uma decisão DEC-xx com justificativa e tipo de acordo (consenso, maioria ou escalonamento).",
+          "Desqualificador: falha se atribui a um stakeholder uma concessão que não aparece na posição declarada por ele.",
+          "A tabela MoSCoW final explica como cada divergência de prioridade entre stakeholders foi resolvida."
+        ]
+      }
+    }
+  ]
+}
