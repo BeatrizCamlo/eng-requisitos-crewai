@@ -1,5 +1,6 @@
 // crewai-eval: o que é um bom resultado para esta crew.
-// Fases da crew: elicitação, negociação e especificação. Análise e validação são do grupo.
+// Fases da crew: elicitação (sem questionário), negociação e verificação do documento_requisitos.pdf.
+// Questionário com pessoas reais, análise, redação do documento e validação são do grupo.
 {
   "schema": "crewai.eval/v1",
   "dataset": [
@@ -8,24 +9,24 @@
       "inputs": {
         "arquivo_descricao": "descricao_sistema.md"
       },
-      "expected_output": "Documento de requisitos completo em Markdown com as 8 seções, todos os RF e RNF em cartões Volere com origem rastreável a NEC-xx/DEC-xx, matriz de rastreabilidade e status 'pendente de análise e validação pelo grupo'.",
+      "expected_output": "Relatório de verificação em Markdown com: identificação do documento e lista de requisitos; tabela de qualidade por requisito (ISO/IEC/IEEE 29148) com trechos citados; inconsistências; cobertura das DEC-xx e das NEC Must; problemas de estrutura e da matriz de rastreabilidade; lista de defeitos DEF-xx com severidade e correção; status 'verificação para revisão do grupo'.",
       "criteria": [
-        "O documento especifica o Sistema de Entrega de Protótipos e Chat de Validação (dashboard de protótipos do engenheiro de requisitos e chat de validação com stakeholders), e não outro sistema.",
-        "Todo requisito RF-xx e RNF-xx é um cartão Volere com ID, tipo, descrição, justificativa, origem, critério de aceitação, satisfação/insatisfação, prioridade MoSCoW, dependências e conflitos.",
-        "O campo Origem de cada requisito cita ao menos um ID NEC-xx ou DEC-xx e nunca apenas um item dos instrumentos de elicitação (como T1-03).",
-        "A matriz de rastreabilidade tem uma linha para cada RF e RNF especificado, sem omitir nenhum e sem listar IDs inexistentes.",
-        "Desqualificador: falha se um critério de aceitação traz um valor numérico (tempo, porcentagem, prazo) que o documento não liga a uma NEC ou DEC nem marca como valor a definir.",
-        "O documento traz uma seção de requisitos descartados ou adiados citando a decisão (DEC-xx) que os retirou.",
-        "As permissões respeitam as decisões da negociação: o documento distingue o que o Engenheiro de Requisitos pode fazer do que o Stakeholder pode fazer."
+        "O relatório verifica o documento_requisitos.pdf do Sistema de Entrega de Protótipos e Chat de Validação lido pela ferramenta 'Ler PDF Completo', e não um documento escrito pelo próprio agente.",
+        "Lista os requisitos encontrados no PDF com os IDs exatamente como aparecem nele e avalia cada um contra os atributos de qualidade da ISO/IEC/IEEE 29148.",
+        "Desqualificador: falha se aponta como defeito, ou cita entre aspas, um trecho que não está no texto do PDF devolvido pela ferramenta.",
+        "Traz a cobertura das decisões DEC-xx da ata (coberta, parcial ou ausente) e as NEC Must da ata sem requisito correspondente.",
+        "Confere a matriz de rastreabilidade do PDF contra os requisitos do corpo do documento.",
+        "Termina com uma lista de defeitos DEF-xx, cada um com severidade, requisito ou seção afetada e correção sugerida, sem reescrever o documento nem criar requisitos novos.",
+        "Requisitos que citam o questionário com pessoas reais como origem são tratados como origem externa, e não como defeito de rastreabilidade."
       ],
       "assertions": {
-        "contains": ["pendente de análise e validação pelo grupo"],
-        "regex": "(?s)^(?=.*RF-0?1)(?=.*RNF-0?1)(?=.*DEC-0?1)(?=.*NEC-0?1)"
+        "contains": ["verificação para revisão do grupo"],
+        "regex": "(?s)^(?=.*DEF-0?1)(?=.*DEC-0?1)"
       },
       "task_criteria": {
         "escolha_tecnica_elicitacao": [
-          "Compara pelo menos 6 técnicas de elicitação numa tabela com notas, incluindo compatibilidade com o escopo e executabilidade na simulação, e ordena as técnicas.",
-          "Escolhe exatamente três técnicas (T1, T2, T3), justifica cada uma com os critérios, explica a complementaridade entre elas e diz por que as demais ficaram de fora.",
+          "Compara pelo menos 6 técnicas de elicitação, sem incluir o questionário, numa tabela com notas, incluindo compatibilidade com o escopo e executabilidade na simulação, e ordena as técnicas.",
+          "Escolhe exatamente três técnicas (T1, T2, T3), nenhuma delas questionário, justifica cada uma com os critérios, explica a complementaridade entre elas e diz por que as demais ficaram de fora.",
           "Traz um instrumento por técnica, no formato próprio dela, com 5 a 8 itens numerados (T1-xx, T2-xx, T3-xx), e juntos cobrem dashboard, chat, permissões, segurança, notificações, aprovação e histórico."
         ],
         "elicitacao_comprador": ["Responde, em primeira pessoa como Helena, a cada item dos três instrumentos (T1, T2, T3) citando o ID, com respostas coerentes com o perfil e os interesses da persona, e termina com 'Inegociáveis' e 'Desnecessário para o MVP'. Tamanho e estilo das respostas são livres."],
