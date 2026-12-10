@@ -52,7 +52,7 @@ uv sync
 
 Copie `.env.example` para `.env` e preencha a chave do Gemini (`GOOGLE_API_KEY`,
 gerada no Google AI Studio; o nível gratuito basta). A engenheira usa o
-`gemini-3-flash-preview` e as personas o `gemini-3.5-flash-lite`. O `.env` está
+`gemini-3.5-flash` e as personas o `gemini-3.5-flash-lite`. O `.env` está
 no `.gitignore` e nunca deve ir para o GitHub.
 
 Execute:
